@@ -1,17 +1,9 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
+import { PASSWORD_RULE_MESSAGE, isStrongPassword } from "../utils/password.js";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function isStrongPassword(password) {
-  return (
-    password.length >= 8 &&
-    /[A-Za-z]/.test(password) &&
-    /\d/.test(password) &&
-    /[^A-Za-z0-9]/.test(password)
-  );
-}
 
 export function getSafeUser(user) {
   return {
@@ -21,6 +13,7 @@ export function getSafeUser(user) {
     bookmarks: user.bookmarks,
     quizResults: user.quizResults,
     loginCount: user.loginCount,
+    dailyGoal: user.dailyGoal,
     createdAt: user.createdAt,
   };
 }
@@ -50,9 +43,7 @@ export async function register(req, res) {
     }
 
     if (!isStrongPassword(password)) {
-      return res.status(400).json({
-        message: "Password must be at least 8 characters and include a letter, a number and a special character.",
-      });
+      return res.status(400).json({ message: PASSWORD_RULE_MESSAGE });
     }
 
     const existingUser = await User.findOne({ email });

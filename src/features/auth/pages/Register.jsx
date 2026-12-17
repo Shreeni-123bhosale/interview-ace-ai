@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import useAuth from "../../../hooks/useAuth";
+import { PASSWORD_HINT, PASSWORD_RULE_MESSAGE, isStrongPassword } from "../../../lib/password";
 
 const inputClass =
   "w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white outline-none focus:border-cyan-400";
@@ -9,7 +10,7 @@ const fields = [
   { name: "fullName", label: "Full Name", type: "text", placeholder: "Enter your full name", autoComplete: "name" },
   { name: "email", label: "Email", type: "email", placeholder: "Enter your email", autoComplete: "email" },
   { name: "password", label: "Password", type: "password", placeholder: "e.g. Interview@123", autoComplete: "new-password",
-    hint: "At least 8 characters, with a letter, a number and a special character (e.g. @ # $ !)." },
+    hint: PASSWORD_HINT },
   { name: "confirmPassword", label: "Confirm Password", type: "password", placeholder: "Confirm your password", autoComplete: "new-password" },
 ];
 
@@ -38,15 +39,8 @@ function Register() {
     event.preventDefault();
     setError("");
 
-    const { password } = formData;
-    const isStrongPassword =
-      password.length >= 8 &&
-      /[A-Za-z]/.test(password) &&
-      /\d/.test(password) &&
-      /[^A-Za-z0-9]/.test(password);
-
-    if (!isStrongPassword) {
-      setError("Password must be at least 8 characters and include a letter, a number and a special character.");
+    if (!isStrongPassword(formData.password)) {
+      setError(PASSWORD_RULE_MESSAGE);
       return;
     }
 

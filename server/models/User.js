@@ -36,6 +36,12 @@ const userSchema = new mongoose.Schema({
     type: [quizResultSchema],
     default: [],
   },
+  dailyGoal: {
+    type: Number,
+    default: 2,
+    min: 1,
+    max: 10,
+  },
   // Registration counts as the first login, so 1 means a brand-new user.
   loginCount: {
     type: Number,

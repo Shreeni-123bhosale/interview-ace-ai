@@ -83,8 +83,17 @@ function AuthProvider({ children }) {
   }, [updateUser]);
 
   const value = useMemo(
-    () => ({ user, isLoading, login, register, logout, toggleBookmark, saveQuizResult }),
-    [user, isLoading, login, register, logout, toggleBookmark, saveQuizResult]
+    () => ({
+      user,
+      isLoading,
+      login,
+      register,
+      logout,
+      toggleBookmark,
+      saveQuizResult,
+      setCurrentUser: updateUser,
+    }),
+    [user, isLoading, login, register, logout, toggleBookmark, saveQuizResult, updateUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

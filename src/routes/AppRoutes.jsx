@@ -14,6 +14,7 @@ import Quiz from "../pages/quiz/Quiz";
 import AIInterview from "../pages/aiInterview/AIInterview";
 import ResumeReview from "../pages/resume/ResumeReview";
 import Notes from "../pages/notes/Notes";
+import Settings from "../pages/settings/Settings";
 
 function AppRoutes() {
   return (
@@ -31,6 +32,7 @@ function AppRoutes() {
           <Route path="/ai-interview" element={<AIInterview />} />
           <Route path="/resume" element={<ResumeReview />} />
           <Route path="/notes" element={<Notes />} />
+          <Route path="/settings" element={<Settings />} />
         </Route>
       </Route>
     </Routes>

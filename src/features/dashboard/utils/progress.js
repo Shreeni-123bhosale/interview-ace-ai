@@ -1,6 +1,6 @@
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-export const DAILY_QUIZ_GOAL = 2;
+export const DEFAULT_DAILY_GOAL = 2;
 
 function dayKey(date) {
   const d = new Date(date);
