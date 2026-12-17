@@ -12,6 +12,8 @@ import Questions from "../features/questions/pages/Questions";
 import Bookmarks from "../features/questions/pages/Bookmarks";
 import Quiz from "../pages/quiz/Quiz";
 import AIInterview from "../pages/aiInterview/AIInterview";
+import ResumeReview from "../pages/resume/ResumeReview";
+import Notes from "../pages/notes/Notes";
 
 function AppRoutes() {
   return (
@@ -27,6 +29,8 @@ function AppRoutes() {
           <Route path="/bookmarks" element={<Bookmarks />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/ai-interview" element={<AIInterview />} />
+          <Route path="/resume" element={<ResumeReview />} />
+          <Route path="/notes" element={<Notes />} />
         </Route>
       </Route>
     </Routes>
