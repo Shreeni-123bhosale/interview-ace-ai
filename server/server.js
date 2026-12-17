@@ -25,6 +25,18 @@ app.use(cors({
 }));
 app.use(express.json({ limit: "100kb" }));
 
+app.get("/", (req, res) => {
+  res.json({
+    message: "InterviewAce API is running. Open the frontend to use the app.",
+    health: "/api/health",
+  });
+});
+
+// Chrome DevTools probes this path on every page; answer quietly instead of 404.
+app.get("/.well-known/appspecific/com.chrome.devtools.json", (req, res) => {
+  res.status(204).end();
+});
+
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
