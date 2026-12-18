@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import useAuth from "../../../hooks/useAuth";
+import PasswordInput from "../../../components/common/PasswordInput";
 import { PASSWORD_HINT, PASSWORD_RULE_MESSAGE, isStrongPassword } from "../../../lib/password";
 
 const inputClass =
@@ -72,14 +73,17 @@ function Register() {
         </div>
 
         <form className="space-y-5" onSubmit={handleSubmit}>
-          {fields.map((field) => (
+          {fields.map((field) => {
+            const InputComponent = field.type === "password" ? PasswordInput : "input";
+
+            return (
             <div key={field.name}>
               <label htmlFor={field.name} className="block text-slate-300 mb-2">
                 {field.label}
               </label>
-              <input
+              <InputComponent
                 id={field.name}
-                type={field.type}
+                {...(field.type === "password" ? {} : { type: field.type })}
                 name={field.name}
                 required
                 autoComplete={field.autoComplete}
@@ -92,7 +96,8 @@ function Register() {
                 <p className="mt-2 text-xs text-slate-400">{field.hint}</p>
               )}
             </div>
-          ))}
+            );
+          })}
 
           {error && <p className="text-sm text-red-400">{error}</p>}
 

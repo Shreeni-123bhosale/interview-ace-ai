@@ -5,6 +5,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import connectDB from "./config/db.js";
 import { protect } from "./middleware/authMiddleware.js";
+import { aiLimiter, apiLimiter, authLimiter } from "./middleware/rateLimiters.js";
 import aiRoutes from "./routes/aiRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import noteRoutes from "./routes/noteRoutes.js";
@@ -18,6 +19,9 @@ dotenv.config({ path: path.join(__dirname, ".env") });
 const app = express();
 const PORT = process.env.PORT || 5000;
 const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
+
+// Render sits behind one proxy; trust it so rate limits see the real visitor IP.
+app.set("trust proxy", 1);
 
 app.use(cors({
   origin: CLIENT_URL,
@@ -41,10 +45,11 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.use("/api/auth", authRoutes);
+app.use("/api", apiLimiter);
+app.use("/api/auth", authLimiter, authRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/notes", noteRoutes);
-app.use("/api/ai", protect, aiRoutes);
+app.use("/api/ai", protect, aiLimiter, aiRoutes);
 
 connectDB()
   .then(() => {

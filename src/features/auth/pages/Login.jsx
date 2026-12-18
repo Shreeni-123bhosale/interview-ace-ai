@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import useAuth from "../../../hooks/useAuth";
+import PasswordInput from "../../../components/common/PasswordInput";
 
 const inputClass =
   "w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white outline-none focus:border-cyan-400";
@@ -66,9 +67,8 @@ function Login() {
 
           <div>
             <label htmlFor="password" className="block text-slate-300 mb-2">Password</label>
-            <input
+            <PasswordInput
               id="password"
-              type="password"
               name="password"
               required
               autoComplete="current-password"

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AlertTriangle, KeyRound, Loader2, Target, UserRound } from "lucide-react";
+import PasswordInput from "../../components/common/PasswordInput";
 import useAuth from "../../hooks/useAuth";
 import { apiFetch } from "../../lib/api";
 import { PASSWORD_HINT, PASSWORD_RULE_MESSAGE, isStrongPassword } from "../../lib/password";
@@ -183,8 +184,7 @@ function PasswordSection() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <label className="block sm:max-w-sm">
           <span className="mb-2 block text-sm font-medium text-slate-300">Current password</span>
-          <input
-            type="password"
+          <PasswordInput
             required
             autoComplete="current-password"
             value={form.currentPassword}
@@ -196,8 +196,7 @@ function PasswordSection() {
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block">
             <span className="mb-2 block text-sm font-medium text-slate-300">New password</span>
-            <input
-              type="password"
+            <PasswordInput
               required
               autoComplete="new-password"
               value={form.newPassword}
@@ -208,8 +207,7 @@ function PasswordSection() {
 
           <label className="block">
             <span className="mb-2 block text-sm font-medium text-slate-300">Confirm new password</span>
-            <input
-              type="password"
+            <PasswordInput
               required
               autoComplete="new-password"
               value={form.confirmPassword}
@@ -310,14 +308,14 @@ function DangerZone() {
         </p>
 
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <input
-            type="password"
+          <PasswordInput
             required
             autoComplete="current-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Enter your password to confirm"
-            className={`${fieldClass} sm:max-w-xs`}
+            className={fieldClass}
+            wrapperClassName="w-full sm:max-w-xs"
           />
           <SaveButton isSaving={isDeleting} danger disabled={!password}>
             Delete my account
